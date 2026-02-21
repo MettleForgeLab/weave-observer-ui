@@ -1,0 +1,16 @@
+body {
+  font-family: monospace;
+  background: #111;
+  color: #eee;
+  padding: 2rem;
+}
+
+h1,
+h2 {
+  color: #7ec8ff;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  margin: 1rem 0;
+}

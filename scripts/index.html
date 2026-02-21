@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Weave Observer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1>Weave Observer</h1>
+
+    <div id="badges"></div>
+    <div id="bench-badge"></div>
+
+    <h2>Replay Proof</h2>
+    <button onclick="runReplay()">Run Deterministic Replay</button>
+    <pre id="replay-output"></pre>
+
+    <h2>Version</h2>
+    <pre id="version-output"></pre>
+
+    <script src="badges.js"></script>
+    <script src="bench_badge.js"></script>
+    <script>
+      async function runReplay() {
+        const res = await fetch("/replay/run", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            case_id: "ui_replay",
+            input_text: "Describe warmth in five words.",
+            seed: 123456,
+          }),
+        });
+        const data = await res.json();
+        document.getElementById("replay-output").innerText = JSON.stringify(
+          data,
+          null,
+          2,
+        );
+      }
+
+      async function loadVersion() {
+        const res = await fetch("/version");
+        const data = await res.json();
+        document.getElementById("version-output").innerText = JSON.stringify(
+          data,
+          null,
+          2,
+        );
+      }
+
+      loadVersion();
+    </script>
+  </body>
+</html>

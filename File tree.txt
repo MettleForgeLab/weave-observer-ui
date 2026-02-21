@@ -1,0 +1,21 @@
+weave-observer-ui/
+  README.md
+  forge-deps.yaml
+  forge-deps.schema.json
+
+  CONTRIBUTING.md
+  RELEASE.md
+  SECURITY.md
+
+  public/
+    index.html
+    badges.js
+    bench_badge.js
+    styles.css
+
+  scripts/
+    validate_forge_deps.py
+
+  .github/
+    workflows/
+      stack-integrity.yml

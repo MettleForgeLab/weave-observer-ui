@@ -1,0 +1,32 @@
+manifest_version: 1
+repo:
+  name: weave-observer-ui
+  layer: observer-ui
+  semver: true
+  release_channel: fast
+
+interfaces:
+  exports:
+    - id: ui.weave_observer
+      version: 1
+      path: public/index.html
+  consumes:
+    - id: api.replay_run
+      constraint: ">=1 <2"
+    - id: api.version
+      constraint: ">=1 <2"
+
+deps:
+  upstream:
+    - repo: chest-engine
+      ref: "v0.1.0"
+
+determinism:
+  required: false
+  profile: none
+  checks: []
+
+ci:
+  github_actions:
+    workflow: .github/workflows/stack-integrity.yml
+    mode: strict
